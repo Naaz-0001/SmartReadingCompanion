@@ -5,17 +5,16 @@
 //  Created by Shehnazpreet Singh on 2026-12-09.
 //
 
-import SwiftUI
-
 
 import SwiftUI
 import SwiftData
 
 struct BookDetailsView: View {
     @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
 
-    @State private var viewModel = BookViewModel()
     @State private var showEdit = false
+    @State private var showDeleteConfirmation = false
 
     @Bindable var book: LibraryBook
 
@@ -47,13 +46,37 @@ struct BookDetailsView: View {
                 )
             }
 
-            Button("Edit Book") {
-                showEdit = true
+            Section {
+                Button("Edit Book") {
+                    showEdit = true
+                }
+            }
+
+            Section {
+                Button("Delete Book", role: .destructive) {
+                    showDeleteConfirmation = true
+                }
             }
         }
         .navigationTitle(book.title)
         .sheet(isPresented: $showEdit) {
             EditBookView(book: book)
+        }
+        .alert("Delete Book?", isPresented: $showDeleteConfirmation) {
+            Button("Cancel", role: .cancel) { }
+
+            Button("Delete", role: .destructive) {
+                context.delete(book)
+
+                do {
+                    try context.save()
+                    dismiss()
+                } catch {
+                    print("Error deleting book: \(error)")
+                }
+            }
+        } message: {
+            Text("Are you sure you want to delete this book? This action cannot be undone.")
         }
     }
 }

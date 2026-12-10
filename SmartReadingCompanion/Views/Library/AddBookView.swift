@@ -6,6 +6,7 @@
 //
 
 
+
 import SwiftUI
 import SwiftData
 
@@ -20,16 +21,27 @@ struct AddBookView: View {
     @State private var genre = ""
     @State private var totalPages = 0
 
+    @State private var showValidationAlert = false
+    @State private var validationMessage = ""
+
     var body: some View {
         NavigationStack {
             Form {
-                TextField("Book Title", text: $title)
-                TextField("Author", text: $author)
-                TextField("Genre", text: $genre)
+                Section("Book Information") {
+                    TextField("Book Title", text: $title)
 
-                Stepper("Total Pages: \(totalPages)",
+                    TextField("Author", text: $author)
+
+                    TextField("Genre", text: $genre)
+                }
+
+                Section("Reading Information") {
+                    Stepper(
+                        "Total Pages: \(totalPages)",
                         value: $totalPages,
-                        in: 0...5000)
+                        in: 0...5000
+                    )
+                }
             }
             .navigationTitle("Add Book")
             .toolbar {
@@ -41,20 +53,50 @@ struct AddBookView: View {
 
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Save") {
-                        viewModel.addBook(
-                            title: title,
-                            author: author,
-                            genre: genre,
-                            totalPages: totalPages,
-                            context: context
-                        )
-
-                        dismiss()
+                        saveBook()
                     }
-                    .disabled(title.isEmpty || author.isEmpty)
                 }
             }
+            .alert("Invalid Book Information", isPresented: $showValidationAlert) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text(validationMessage)
+            }
         }
+    }
+
+    private func saveBook() {
+        let cleanedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanedAuthor = author.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanedGenre = genre.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        if cleanedTitle.isEmpty {
+            validationMessage = "Please enter a book title."
+            showValidationAlert = true
+            return
+        }
+
+        if cleanedAuthor.isEmpty {
+            validationMessage = "Please enter the author's name."
+            showValidationAlert = true
+            return
+        }
+
+        if totalPages <= 0 {
+            validationMessage = "Total pages must be greater than zero."
+            showValidationAlert = true
+            return
+        }
+
+        viewModel.addBook(
+            title: cleanedTitle,
+            author: cleanedAuthor,
+            genre: cleanedGenre,
+            totalPages: totalPages,
+            context: context
+        )
+
+        dismiss()
     }
 }
 

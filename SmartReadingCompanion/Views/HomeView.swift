@@ -65,7 +65,6 @@ struct HomeView: View {
                 }
             }
             .searchable(text: $searchText)
-            .searchable(text: $searchText)
         }
         .navigationTitle("My Library")
         .toolbar {
