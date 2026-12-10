@@ -6,30 +6,39 @@
 //
 
 
+
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
         TabView {
-            HomeView()
-                .tabItem {
-                    Label("Library", systemImage: "books.vertical")
-                }
+            NavigationStack {
+                HomeView()
+            }
+            .tabItem {
+                Label("Library", systemImage: "books.vertical")
+            }
 
-            SearchView()
-                .tabItem {
-                    Label("Discover", systemImage: "magnifyingglass")
-                }
+            NavigationStack {
+                SearchView()
+            }
+            .tabItem {
+                Label("Discover", systemImage: "magnifyingglass")
+            }
 
-            StatisticsView()
-                .tabItem {
-                    Label("Statistics", systemImage: "chart.bar")
-                }
+            NavigationStack {
+                StatisticsView()
+            }
+            .tabItem {
+                Label("Statistics", systemImage: "chart.bar")
+            }
 
-            SettingsView()
-                .tabItem {
-                    Label("Settings", systemImage: "gear")
-                }
+            NavigationStack {
+                SettingsView()
+            }
+            .tabItem {
+                Label("Settings", systemImage: "gear")
+            }
         }
     }
 }
