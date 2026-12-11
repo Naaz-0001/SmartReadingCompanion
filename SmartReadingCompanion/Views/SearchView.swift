@@ -11,11 +11,45 @@ struct SearchView: View {
 
     @StateObject private var viewModel = SearchViewModel()
 
+    @State private var selectedTab = 0
+
     var body: some View {
 
         VStack(spacing: 16) {
 
-            // MARK: - Search Bar
+            // Discovery Tabs
+
+            Picker("Discover", selection: $selectedTab) {
+
+                Text("Search")
+                    .tag(0)
+
+                Text("For You")
+                    .tag(1)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal)
+
+            if selectedTab == 0 {
+
+                searchContent
+
+            } else {
+
+                RecommendationsView()
+            }
+        }
+        .padding(.top, 10)
+        .navigationTitle("Discover")
+    }
+
+    // MARK: - Search Interface
+
+    private var searchContent: some View {
+
+        VStack(spacing: 16) {
+
+            // Search Bar
 
             HStack {
 
@@ -28,6 +62,7 @@ struct SearchView: View {
                 )
                 .submitLabel(.search)
                 .onSubmit {
+
                     Task {
                         await viewModel.searchBooks()
                     }
@@ -55,7 +90,7 @@ struct SearchView: View {
             )
             .padding(.horizontal)
 
-            // MARK: - Search Category
+            // Search Filter
 
             Picker(
                 "Search Category",
@@ -72,7 +107,7 @@ struct SearchView: View {
             .padding(.horizontal)
             .disabled(viewModel.isLoading)
 
-            // MARK: - Search Button
+            // Search Button
 
             Button {
 
@@ -96,25 +131,22 @@ struct SearchView: View {
             .padding(.horizontal)
             .disabled(
                 viewModel.isLoading ||
-                viewModel.searchText
-                    .trimmingCharacters(
-                        in: .whitespacesAndNewlines
-                    )
-                    .isEmpty
+                viewModel.searchText.trimmingCharacters(
+                    in: .whitespacesAndNewlines
+                ).isEmpty
             )
 
-            // MARK: - Loading State
+            // Loading State
 
             if viewModel.isLoading {
 
                 Spacer()
 
                 ProgressView("Searching for books...")
-                    .padding()
 
                 Spacer()
 
-            // MARK: - Error State
+            // Error State
 
             } else if let error = viewModel.errorMessage {
 
@@ -148,7 +180,7 @@ struct SearchView: View {
 
                 Spacer()
 
-            // MARK: - Search Results
+            // Search Results
 
             } else if !viewModel.searchResults.isEmpty {
 
@@ -180,7 +212,7 @@ struct SearchView: View {
                 }
                 .listStyle(.plain)
 
-            // MARK: - No Results
+            // No Results
 
             } else if viewModel.hasSearched {
 
@@ -206,7 +238,7 @@ struct SearchView: View {
 
                 Spacer()
 
-            // MARK: - Initial Screen
+            // Initial Screen
 
             } else {
 
@@ -229,27 +261,17 @@ struct SearchView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
 
-                    Text(
-                        "Search by title or author to get started."
-                    )
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    Button("View Recommendations") {
+
+                        selectedTab = 1
+
+                    }
+                    .buttonStyle(.bordered)
                 }
                 .padding()
 
                 Spacer()
             }
         }
-        .padding(.top, 10)
-        .navigationTitle("Discover")
     }
 }
-
-#Preview {
-
-    NavigationStack {
-
-        SearchView()
-    }
-}
-
