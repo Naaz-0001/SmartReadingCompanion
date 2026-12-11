@@ -1,9 +1,7 @@
-
 //
 //  SearchView.swift
 //  SmartReadingCompanion
 //
-//  Created by Shehnazpreet Singh on 2026-12-09.
 //  Book discovery implemented by Paraspreet Singh.
 //
 
@@ -17,7 +15,7 @@ struct SearchView: View {
 
         VStack(spacing: 16) {
 
-            // Search Bar
+            // MARK: - Search Bar
 
             HStack {
 
@@ -39,8 +37,11 @@ struct SearchView: View {
                 if !viewModel.searchText.isEmpty {
 
                     Button {
+
                         viewModel.clearSearch()
+
                     } label: {
+
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(.secondary)
                     }
@@ -49,15 +50,18 @@ struct SearchView: View {
             }
             .padding(12)
             .background(Color.gray.opacity(0.12))
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .clipShape(
+                RoundedRectangle(cornerRadius: 12)
+            )
             .padding(.horizontal)
 
-            // Search Category Picker
+            // MARK: - Search Category
 
             Picker(
                 "Search Category",
                 selection: $viewModel.selectedCategory
             ) {
+
                 ForEach(SearchCategory.allCases) { category in
 
                     Text(category.rawValue)
@@ -68,7 +72,7 @@ struct SearchView: View {
             .padding(.horizontal)
             .disabled(viewModel.isLoading)
 
-            // Search Button
+            // MARK: - Search Button
 
             Button {
 
@@ -79,7 +83,9 @@ struct SearchView: View {
             } label: {
 
                 HStack {
+
                     Image(systemName: "magnifyingglass")
+
                     Text("Search Books")
                 }
                 .font(.headline)
@@ -97,7 +103,7 @@ struct SearchView: View {
                     .isEmpty
             )
 
-            // Search Content
+            // MARK: - Loading State
 
             if viewModel.isLoading {
 
@@ -107,6 +113,8 @@ struct SearchView: View {
                     .padding()
 
                 Spacer()
+
+            // MARK: - Error State
 
             } else if let error = viewModel.errorMessage {
 
@@ -140,9 +148,9 @@ struct SearchView: View {
 
                 Spacer()
 
-            } else if !viewModel.searchResults.isEmpty {
+            // MARK: - Search Results
 
-                // Book Search Results
+            } else if !viewModel.searchResults.isEmpty {
 
                 HStack {
 
@@ -161,55 +169,20 @@ struct SearchView: View {
 
                 List(viewModel.searchResults) { book in
 
-                    HStack(alignment: .top, spacing: 14) {
+                    NavigationLink {
 
-                        Image(systemName: "book.closed.fill")
-                            .font(.system(size: 28))
-                            .foregroundStyle(.blue)
-                            .frame(width: 55, height: 80)
-                            .background(
-                                Color.blue.opacity(0.1)
-                            )
-                            .clipShape(
-                                RoundedRectangle(cornerRadius: 8)
-                            )
+                        GoogleBookDetailsView(book: book)
 
-                        VStack(
-                            alignment: .leading,
-                            spacing: 6
-                        ) {
+                    } label: {
 
-                            Text(book.title)
-                                .font(.headline)
-                                .lineLimit(2)
-
-                            Text(book.author)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-
-                            Text(book.genre)
-                                .font(.caption)
-                                .foregroundStyle(.blue)
-
-                            if book.pageCount > 0 {
-
-                                Text(
-                                    "\(book.pageCount) pages"
-                                )
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            }
-                        }
-
-                        Spacer()
+                        BookRowView(book: book)
                     }
-                    .padding(.vertical, 6)
                 }
                 .listStyle(.plain)
 
-            } else if viewModel.hasSearched {
+            // MARK: - No Results
 
-                // No Results
+            } else if viewModel.hasSearched {
 
                 Spacer()
 
@@ -233,9 +206,9 @@ struct SearchView: View {
 
                 Spacer()
 
-            } else {
+            // MARK: - Initial Screen
 
-                // Initial Discover Screen
+            } else {
 
                 Spacer()
 
@@ -256,9 +229,11 @@ struct SearchView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
 
-                    Text("Search by title or author to get started.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    Text(
+                        "Search by title or author to get started."
+                    )
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 }
                 .padding()
 
@@ -271,7 +246,9 @@ struct SearchView: View {
 }
 
 #Preview {
+
     NavigationStack {
+
         SearchView()
     }
 }
