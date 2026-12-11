@@ -23,7 +23,7 @@ class ReadingSession {
     var placeName: String?
     
     init(
-        bookId: UUID,
+        bookID: UUID,
         bookTitle: String,
         pagesRead: Int,
         minutesSpent: Int,
@@ -33,7 +33,7 @@ class ReadingSession {
         placeName: String? = nil
     ) {
         self.id = UUID()
-        self.bookID = bookId
+        self.bookID = bookID
         self.bookTitle = bookTitle
         self.date = date
         self.pagesRead = pagesRead
