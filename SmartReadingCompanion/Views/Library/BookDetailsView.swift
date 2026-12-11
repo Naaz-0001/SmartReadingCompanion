@@ -15,8 +15,16 @@ struct BookDetailsView: View {
 
     @State private var showEdit = false
     @State private var showDeleteConfirmation = false
+    @State private var showLogSession = false
 
     @Bindable var book: LibraryBook
+    
+    @Query(sort: \ReadingSession.date, order: .reverse)
+    private var allSessions: [ReadingSession]
+    
+    private var bookSessions: [ReadingSession] {
+        allSessions.filter { $0.bookID == book.id }
+    }
 
     var body: some View {
         Form {
@@ -39,11 +47,31 @@ struct BookDetailsView: View {
                     Text("Reading").tag("Reading")
                     Text("Finished").tag("Finished")
                 }
+                
 
                 ProgressView(
                     value: Double(book.pagesRead),
                     total: Double(max(book.totalPages, 1))
                 )
+            }
+            
+            Section {
+                Button("Log Session") {
+                    showLogSession = true
+                }
+                .bold()
+            }
+            
+            Section("Past Sessions") {
+                if bookSessions.isEmpty {
+                    Text("No reading sessions yet.")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(bookSessions) { session in
+                        Text("\(session.date.formatted(.dateTime.month(.abbreviated).day())) · \(session.pagesRead) pages · \(session.minutesSpent) min · \(session.placeName ?? "No Location")")
+                            .font(.subheadline)
+                    }
+                }
             }
 
             Section {
@@ -61,6 +89,9 @@ struct BookDetailsView: View {
         .navigationTitle(book.title)
         .sheet(isPresented: $showEdit) {
             EditBookView(book: book)
+        }
+        .sheet(isPresented: $showLogSession) {
+            LogSessionView(book: book)
         }
         .alert("Delete Book?", isPresented: $showDeleteConfirmation) {
             Button("Cancel", role: .cancel) { }
@@ -92,5 +123,5 @@ struct BookDetailsView: View {
             )
         )
     }
-    .modelContainer(for: LibraryBook.self)
+    .modelContainer(for: [LibraryBook.self, ReadingSession.self], inMemory: true)
 }
