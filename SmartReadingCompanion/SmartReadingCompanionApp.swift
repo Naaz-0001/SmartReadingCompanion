@@ -18,6 +18,6 @@ struct SmartReadingCompanionApp: App {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(for: LibraryBook.self)
+        .modelContainer(for: [LibraryBook.self, ReadingSession.self] )
     }
 }
