@@ -6,10 +6,43 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct GoogleBookDetailsView: View {
 
     let book: GoogleBook
+
+    @Environment(\.modelContext) private var modelContext
+
+    @Query private var libraryBooks: [LibraryBook]
+
+    @State private var showAlert = false
+    @State private var alertTitle = ""
+    @State private var alertMessage = ""
+
+    // MARK: - Duplicate Detection
+
+    private var isAlreadyAdded: Bool {
+
+        libraryBooks.contains { savedBook in
+
+            savedBook.title.trimmingCharacters(
+                in: .whitespacesAndNewlines
+            ).lowercased() == book.title.trimmingCharacters(
+                in: .whitespacesAndNewlines
+            ).lowercased()
+
+            &&
+
+            savedBook.author.trimmingCharacters(
+                in: .whitespacesAndNewlines
+            ).lowercased() == book.author.trimmingCharacters(
+                in: .whitespacesAndNewlines
+            ).lowercased()
+        }
+    }
+
+    // MARK: - Main View
 
     var body: some View {
 
@@ -19,35 +52,42 @@ struct GoogleBookDetailsView: View {
 
                 // Book Cover
 
-                AsyncImage(url: book.thumbnailURL) { phase in
+                if let coverURL = book.thumbnailURL {
 
-                    switch phase {
+                    AsyncImage(url: coverURL) { phase in
 
-                    case .empty:
+                        switch phase {
 
-                        ProgressView()
+                        case .empty:
+                            ProgressView()
 
-                    case .success(let image):
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .scaledToFit()
 
-                        image
-                            .resizable()
-                            .scaledToFit()
+                        case .failure:
+                            placeholderImage
 
-                    case .failure:
-
-                        placeholderImage
-
-                    @unknown default:
-
-                        placeholderImage
+                        @unknown default:
+                            placeholderImage
+                        }
                     }
+                    .frame(width: 150, height: 220)
+                    .background(Color.gray.opacity(0.1))
+                    .clipShape(
+                        RoundedRectangle(cornerRadius: 12)
+                    )
+
+                } else {
+
+                    placeholderImage
+                        .frame(width: 150, height: 220)
+                        .background(Color.gray.opacity(0.1))
+                        .clipShape(
+                            RoundedRectangle(cornerRadius: 12)
+                        )
                 }
-                .frame(width: 150, height: 220)
-                .background(Color.gray.opacity(0.1))
-                .clipShape(
-                    RoundedRectangle(cornerRadius: 12)
-                )
-                .shadow(radius: 5)
 
                 // Title and Author
 
@@ -61,18 +101,51 @@ struct GoogleBookDetailsView: View {
                     Text(book.author)
                         .font(.headline)
                         .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
 
                     Text(book.genre)
                         .font(.subheadline)
                         .foregroundStyle(.blue)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 6)
-                        .background(
-                            Color.blue.opacity(0.1)
-                        )
+                        .padding(8)
+                        .background(Color.blue.opacity(0.1))
                         .clipShape(Capsule())
                 }
+
+                // Add to Personal Library
+
+                Button {
+
+                    addBookToLibrary()
+
+                } label: {
+
+                    HStack {
+
+                        Image(
+                            systemName: isAlreadyAdded
+                                ? "checkmark.circle.fill"
+                                : "plus.circle.fill"
+                        )
+
+                        Text(
+                            isAlreadyAdded
+                                ? "Already in My Library"
+                                : "Add to My Library"
+                        )
+                    }
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(16)
+                    .background(
+                        isAlreadyAdded
+                            ? Color.green
+                            : Color.blue
+                    )
+                    .clipShape(
+                        RoundedRectangle(cornerRadius: 12)
+                    )
+                }
+                .disabled(isAlreadyAdded)
 
                 Divider()
 
@@ -112,8 +185,7 @@ struct GoogleBookDetailsView: View {
                             ?? "Unknown"
                     )
 
-                    if let rating =
-                        book.volumeInfo.averageRating {
+                    if let rating = book.volumeInfo.averageRating {
 
                         informationRow(
                             icon: "star.fill",
@@ -158,21 +230,78 @@ struct GoogleBookDetailsView: View {
                     RoundedRectangle(cornerRadius: 12)
                 )
 
-                // Data Source
+                // API Source
 
                 Text(
                     book.id.hasPrefix("openlibrary:")
-                    ? "Source: Open Library"
-                    : "Source: Google Books"
+                        ? "Source: Open Library"
+                        : "Source: Google Books"
                 )
                 .font(.caption)
                 .foregroundStyle(.secondary)
-
             }
             .padding()
         }
         .navigationTitle("Book Details")
         .navigationBarTitleDisplayMode(.inline)
+        .alert(alertTitle, isPresented: $showAlert) {
+
+            Button("OK", role: .cancel) { }
+
+        } message: {
+
+            Text(alertMessage)
+        }
+    }
+
+    // MARK: - Save Book Using SwiftData
+
+    private func addBookToLibrary() {
+
+        guard !isAlreadyAdded else {
+
+            alertTitle = "Already Added"
+            alertMessage = "This book is already in your library."
+            showAlert = true
+
+            return
+        }
+
+        let newBook = LibraryBook(
+            title: book.title,
+            author: book.author,
+            genre: book.genre,
+            totalPages: max(book.pageCount, 0),
+            pagesRead: 0,
+            status: "Want to Read"
+        )
+
+        modelContext.insert(newBook)
+
+        do {
+
+            try modelContext.save()
+
+            alertTitle = "Book Added"
+
+            alertMessage =
+                "\(book.title) has been added to your personal library."
+
+            showAlert = true
+
+        } catch {
+
+            modelContext.delete(newBook)
+
+            alertTitle = "Unable to Save"
+
+            alertMessage =
+                "The book could not be saved. Please try again."
+
+            showAlert = true
+
+            print("Error saving book: \(error)")
+        }
     }
 
     // MARK: - Information Row
@@ -201,7 +330,7 @@ struct GoogleBookDetailsView: View {
         .font(.subheadline)
     }
 
-    // MARK: - Placeholder Cover
+    // MARK: - Placeholder Image
 
     private var placeholderImage: some View {
 
@@ -210,4 +339,3 @@ struct GoogleBookDetailsView: View {
             .foregroundStyle(.blue)
     }
 }
-
