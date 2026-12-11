@@ -9,6 +9,7 @@ import SwiftUI
 
 
 import SwiftUI
+import SwiftData
 
 struct StatisticsView: View {
     var body: some View {
@@ -26,10 +27,22 @@ struct StatisticsView: View {
                     .foregroundStyle(.secondary)
             }
             .navigationTitle("Statistics")
+            .toolbar{
+               ToolbarItem(placement: .topBarTrailing) {
+                   NavigationLink {
+                       SessionMapView()
+                   } label : {
+                       Label("Reading Map", systemImage: "map")
+                   }
+               }
+            }
         }
     }
 }
 
 #Preview {
-    StatisticsView()
+    NavigationStack {
+        StatisticsView()
+    }
+    .modelContainer(for: [LibraryBook.self, ReadingSession.self], inMemory: true)
 }

@@ -69,4 +69,14 @@ class ReadingSessionViewModel{
             book.status = "Reading"
         }
     }
+    
+    func deleteSession(_ session: ReadingSession, context: ModelContext) {
+        context.delete(session)
+        
+        do {
+            try context.save()
+        } catch {
+            print("Error deleting session: \(error)")
+        }
+    }
 }
