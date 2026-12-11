@@ -105,11 +105,13 @@ struct LogSessionView: View {
                         saveSession()
                     }
                     .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
 
                     Button("Cancel", role: .cancel) {
                         dismiss()
                     }
                     .buttonStyle(.bordered)
+                    .controlSize(.large)
                     .tint(.red)
                 }
                 .frame(maxWidth: .infinity)
