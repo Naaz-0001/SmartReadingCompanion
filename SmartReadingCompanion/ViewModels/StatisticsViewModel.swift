@@ -7,6 +7,7 @@
 
 import Foundation
 import Observation
+import WidgetKit
 
 // Time period a reading goal covers
 enum GoalPeriod: String, CaseIterable, Identifiable {
@@ -148,5 +149,50 @@ class StatisticsViewModel {
         selectedRange == .week
             ? .dateTime.weekday(.narrow)
             : .dateTime.month(.abbreviated).day()
+    }
+    
+    // Widget functions
+    
+    // Saves the current goal progress and current book for the home-screen widget,
+    // then tells WidgetKit to reload it. Goal settings are read from UserDefaults.
+    func updateWidget(books: [LibraryBook], sessions: [ReadingSession]) {
+        let defaults = UserDefaults.standard
+        let period = GoalPeriod(rawValue: defaults.string(forKey: "goalPeriod") ?? "") ?? .yearly
+
+        // Use the saved target, or the same default as @AppStorage if nothing is saved yet
+        let target: Int
+        let description: String
+        switch period {
+        case .daily:
+            target = defaults.object(forKey: "dailyPagesGoal") as? Int ?? 20
+            description = "pages today"
+        case .weekly:
+            target = defaults.object(forKey: "weeklyPagesGoal") as? Int ?? 150
+            description = "pages this week"
+        case .yearly:
+            target = defaults.object(forKey: "yearlyBooksGoal") as? Int ?? 20
+            description = "books in \(calendar.component(.year, from: Date()))"
+        }
+
+        let progress = goalProgress(period: period, target: target, sessions: sessions, books: books)
+
+        // Current book: the book from the latest session if still being read,
+        // otherwise any book marked "Reading"
+        let latestSession = sessions.max { $0.date < $1.date }
+        let currentBook = books.first { $0.id == latestSession?.bookID && $0.status == "Reading" }
+            ?? books.first { $0.status == "Reading" }
+
+        let data = WidgetData(
+            goalCurrent: progress.current,
+            goalTarget: progress.target,
+            goalDescription: description,
+            bookTitle: currentBook?.title,
+            bookAuthor: currentBook?.author,
+            bookPagesRead: currentBook?.pagesRead ?? 0,
+            bookTotalPages: currentBook?.totalPages ?? 0
+        )
+
+        WidgetDataService().save(data)
+        WidgetCenter.shared.reloadTimelines(ofKind: "ReadingWidget")
     }
 }

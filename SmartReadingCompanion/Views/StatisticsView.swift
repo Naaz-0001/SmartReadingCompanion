@@ -147,8 +147,14 @@ struct StatisticsView: View {
                 }
             }
         }
-        .sheet(isPresented: $showGoalSettings) {
+        .sheet(isPresented: $showGoalSettings, onDismiss: {
+            // Update widget with the goal
+            viewModel.updateWidget(books: books, sessions: sessions)
+        }) {
             GoalSettingsView()
+        }
+        .onAppear {
+            viewModel.updateWidget(books: books, sessions: sessions)
         }
     }
 }

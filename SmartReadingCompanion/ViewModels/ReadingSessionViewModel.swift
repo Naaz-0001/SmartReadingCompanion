@@ -51,6 +51,12 @@ class ReadingSessionViewModel{
         
         do {
             try context.save()
+            
+            // Refresh the home-screen widget with the new progress
+            let books = (try? context.fetch(FetchDescriptor<LibraryBook>())) ?? []
+            let sessions = (try? context.fetch(FetchDescriptor<ReadingSession>())) ?? []
+            StatisticsViewModel().updateWidget(books: books, sessions: sessions)
+            
             return true
         } catch {
             errorMessage = "Could not save the session. Please try again."

@@ -52,11 +52,21 @@
 			);
 			target = D0842C4230CCC74A00298CD6 /* ReadingWidgetExtension */;
 		};
+		D0842C5F30CCCA2200298CD6 /* Exceptions for "SmartReadingCompanion" folder in "ReadingWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Services/WidgetDataService.swift,
+			);
+			target = D0842C4230CCC74A00298CD6 /* ReadingWidgetExtension */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C2F23DE030CA4A3C004CCEF2 /* SmartReadingCompanion */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D0842C5F30CCCA2200298CD6 /* Exceptions for "SmartReadingCompanion" folder in "ReadingWidgetExtension" target */,
+			);
 			path = SmartReadingCompanion;
 			sourceTree = "<group>";
 		};
