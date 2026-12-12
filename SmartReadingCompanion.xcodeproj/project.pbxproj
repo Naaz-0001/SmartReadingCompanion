@@ -6,14 +6,76 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D0842C4630CCC74A00298CD6 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0842C4530CCC74A00298CD6 /* WidgetKit.framework */; };
+		D0842C4830CCC74A00298CD6 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D0842C4730CCC74A00298CD6 /* SwiftUI.framework */; };
+		D0842C5330CCC74C00298CD6 /* ReadingWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D0842C4330CCC74A00298CD6 /* ReadingWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D0842C5130CCC74C00298CD6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C2F23DD630CA4A3C004CCEF2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D0842C4230CCC74A00298CD6;
+			remoteInfo = ReadingWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D0842C5830CCC74C00298CD6 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D0842C5330CCC74C00298CD6 /* ReadingWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		C2F23DDE30CA4A3C004CCEF2 /* SmartReadingCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartReadingCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0842C4330CCC74A00298CD6 /* ReadingWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ReadingWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0842C4530CCC74A00298CD6 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		D0842C4730CCC74A00298CD6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		D0842C5B30CCC81A00298CD6 /* ReadingWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ReadingWidgetExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		D0842C5430CCC74C00298CD6 /* Exceptions for "ReadingWidget" folder in "ReadingWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D0842C4230CCC74A00298CD6 /* ReadingWidgetExtension */;
+		};
+		D0842C5F30CCCA2200298CD6 /* Exceptions for "SmartReadingCompanion" folder in "ReadingWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Services/WidgetDataService.swift,
+			);
+			target = D0842C4230CCC74A00298CD6 /* ReadingWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C2F23DE030CA4A3C004CCEF2 /* SmartReadingCompanion */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D0842C5F30CCCA2200298CD6 /* Exceptions for "SmartReadingCompanion" folder in "ReadingWidgetExtension" target */,
+			);
 			path = SmartReadingCompanion;
+			sourceTree = "<group>";
+		};
+		D0842C4930CCC74A00298CD6 /* ReadingWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D0842C5430CCC74C00298CD6 /* Exceptions for "ReadingWidget" folder in "ReadingWidgetExtension" target */,
+			);
+			path = ReadingWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -26,13 +88,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D0842C4030CCC74A00298CD6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0842C4830CCC74A00298CD6 /* SwiftUI.framework in Frameworks */,
+				D0842C4630CCC74A00298CD6 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		C2F23DD530CA4A3C004CCEF2 = {
 			isa = PBXGroup;
 			children = (
+				D0842C5B30CCC81A00298CD6 /* ReadingWidgetExtension.entitlements */,
 				C2F23DE030CA4A3C004CCEF2 /* SmartReadingCompanion */,
+				D0842C4930CCC74A00298CD6 /* ReadingWidget */,
+				D0842C4430CCC74A00298CD6 /* Frameworks */,
 				C2F23DDF30CA4A3C004CCEF2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,8 +115,18 @@
 			isa = PBXGroup;
 			children = (
 				C2F23DDE30CA4A3C004CCEF2 /* SmartReadingCompanion.app */,
+				D0842C4330CCC74A00298CD6 /* ReadingWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		D0842C4430CCC74A00298CD6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D0842C4530CCC74A00298CD6 /* WidgetKit.framework */,
+				D0842C4730CCC74A00298CD6 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -55,10 +139,12 @@
 				C2F23DDA30CA4A3C004CCEF2 /* Sources */,
 				C2F23DDB30CA4A3C004CCEF2 /* Frameworks */,
 				C2F23DDC30CA4A3C004CCEF2 /* Resources */,
+				D0842C5830CCC74C00298CD6 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D0842C5230CCC74C00298CD6 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C2F23DE030CA4A3C004CCEF2 /* SmartReadingCompanion */,
@@ -70,6 +156,28 @@
 			productReference = C2F23DDE30CA4A3C004CCEF2 /* SmartReadingCompanion.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D0842C4230CCC74A00298CD6 /* ReadingWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D0842C5530CCC74C00298CD6 /* Build configuration list for PBXNativeTarget "ReadingWidgetExtension" */;
+			buildPhases = (
+				D0842C3F30CCC74A00298CD6 /* Sources */,
+				D0842C4030CCC74A00298CD6 /* Frameworks */,
+				D0842C4130CCC74A00298CD6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D0842C4930CCC74A00298CD6 /* ReadingWidget */,
+			);
+			name = ReadingWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = ReadingWidgetExtension;
+			productReference = D0842C4330CCC74A00298CD6 /* ReadingWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -77,11 +185,14 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2630;
-				LastUpgradeCheck = 2630;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					C2F23DDD30CA4A3C004CCEF2 = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					D0842C4230CCC74A00298CD6 = {
+						CreatedOnToolsVersion = 27.0;
 					};
 				};
 			};
@@ -100,12 +211,20 @@
 			projectRoot = "";
 			targets = (
 				C2F23DDD30CA4A3C004CCEF2 /* SmartReadingCompanion */,
+				D0842C4230CCC74A00298CD6 /* ReadingWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		C2F23DDC30CA4A3C004CCEF2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D0842C4130CCC74A00298CD6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +241,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D0842C3F30CCC74A00298CD6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D0842C5230CCC74C00298CD6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D0842C4230CCC74A00298CD6 /* ReadingWidgetExtension */;
+			targetProxy = D0842C5130CCC74C00298CD6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		C2F23DE930CA4A3D004CCEF2 /* Debug */ = {
@@ -184,6 +318,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -241,6 +376,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -251,11 +387,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SmartReadingCompanion/SmartReadingCompanion.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 883X7BFW7L;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Smart Reading Companion uses your location to save where you read each session.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -268,6 +406,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.shehnaz.SmartReadingCompanion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -283,11 +422,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SmartReadingCompanion/SmartReadingCompanion.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 883X7BFW7L;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Smart Reading Companion uses your location to save where you read each session.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -300,9 +441,76 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.shehnaz.SmartReadingCompanion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D0842C5630CCC74C00298CD6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = ReadingWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 883X7BFW7L;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ReadingWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ReadingWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shehnaz.SmartReadingCompanion.ReadingWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D0842C5730CCC74C00298CD6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = ReadingWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 883X7BFW7L;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ReadingWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ReadingWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shehnaz.SmartReadingCompanion.ReadingWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -327,6 +535,15 @@
 			buildConfigurations = (
 				C2F23DEC30CA4A3D004CCEF2 /* Debug */,
 				C2F23DED30CA4A3D004CCEF2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D0842C5530CCC74C00298CD6 /* Build configuration list for PBXNativeTarget "ReadingWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0842C5630CCC74C00298CD6 /* Debug */,
+				D0842C5730CCC74C00298CD6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
